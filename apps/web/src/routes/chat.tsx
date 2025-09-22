@@ -39,15 +39,15 @@ export default function RouteComponent() {
     );
 
     return (
-        <div className="h-full flex flex-col">
-            <header className="bg-white/80 backdrop-blur-sm p-4 flex justify-between items-center border-b">
+        <div className=" flex flex-col">
+            <header className="bg-card/80 backdrop-blur-sm p-4 flex justify-between items-center border-b border-border">
                 <div className="flex items-center gap-4">
-                    <h1 className="text-xl font-semibold accent-text">
+                    <h1 className="text-xl font-semibold text-foreground">
                         Basic Chat Example
                     </h1>
                     {threadId && threadDetails && threadDetails.title && (
                         <span
-                            className="text-gray-500 text-base font-normal truncate max-w-xs"
+                            className="text-muted-foreground text-base font-normal truncate max-w-xs"
                             title={threadDetails.title}
                         >
                             &mdash; {threadDetails.title}
@@ -55,15 +55,15 @@ export default function RouteComponent() {
                     )}
                 </div>
             </header>
-            <div className="h-full flex flex-row bg-gray-50 flex-1 min-h-0">
+            <div className=" flex flex-row bg-background flex-1 min-h-0">
                 {/* Sidebar */}
-                <aside className="w-64 bg-white border-r flex flex-col h-full min-h-0">
-                    <div className="p-4 border-b font-semibold text-lg">
+                <aside className="w-64 bg-card border-r border-border flex flex-col  min-h-0">
+                    <div className="p-4 border-b border-border font-semibold text-lg text-card-foreground">
                         Threads
                     </div>
                     <div className="flex-1 overflow-y-auto min-h-0">
                         {threads.results.length === 0 && (
-                            <div className="p-4 text-gray-400 text-sm">
+                            <div className="p-4 text-muted-foreground text-sm">
                                 No threads yet.
                             </div>
                         )}
@@ -72,9 +72,9 @@ export default function RouteComponent() {
                                 <li key={thread._id}>
                                     <button
                                         className={cn(
-                                            "w-full text-left px-4 py-2 hover:bg-blue-50 transition flex items-center gap-2",
+                                            "w-full text-left px-4 py-2 hover:bg-accent hover:text-accent-foreground transition flex items-center gap-2 text-card-foreground",
                                             threadId === thread._id &&
-                                                "bg-blue-100 text-blue-900 font-semibold"
+                                                "bg-primary text-primary-foreground font-semibold"
                                         )}
                                         onClick={() => {
                                             window.location.hash = thread._id;
@@ -92,7 +92,7 @@ export default function RouteComponent() {
                     <div className="px-4 py-2">
                         <button
                             onClick={() => void newThread()}
-                            className="w-full flex justify-center items-center gap-2 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition font-semibold shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+                            className="w-full flex justify-center items-center gap-2 py-2 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition font-semibold shadow-sm focus:outline-none focus:ring-2 focus:ring-ring"
                             type="button"
                         >
                             <span className="text-lg">+</span>
@@ -101,11 +101,11 @@ export default function RouteComponent() {
                     </div>
                 </aside>
                 {/* Main chat area */}
-                <main className="flex-1 flex flex-col items-center justify-center p-8 h-full min-h-0">
+                <main className="flex-1 flex flex-col items-center justify-center p-8  min-h-0">
                     {threadId ? (
                         <Chat threadId={threadId} />
                     ) : (
-                        <div className="text-center text-gray-500">
+                        <div className="text-center text-muted-foreground">
                             Loading...
                         </div>
                     )}
@@ -140,12 +140,12 @@ function Chat({ threadId }: { threadId: string }) {
 
     return (
         <>
-            <div className="w-full max-w-2xl bg-white rounded-xl shadow-lg p-6 flex flex-col gap-6 h-full min-h-0 justify-end">
+            <div className="w-full max-w-2xl bg-card rounded-xl shadow-lg p-6 flex flex-col gap-6 h-100 min-h-0 justify-end border border-border">
                 {messages.status !== "Exhausted" &&
                     messages.results?.length > 0 && (
                         <div className="flex justify-center">
                             <button
-                                className="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition font-semibold disabled:opacity-50"
+                                className="px-4 py-2 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition font-semibold disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-ring"
                                 onClick={() => messages.loadMore(10)}
                                 disabled={messages.status !== "CanLoadMore"}
                             >
@@ -171,12 +171,12 @@ function Chat({ threadId }: { threadId: string }) {
                         type="text"
                         value={prompt}
                         onChange={(e) => setPrompt(e.target.value)}
-                        className="flex-1 px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 bg-gray-50"
+                        className="flex-1 px-4 py-2 rounded-lg border border-input focus:outline-none focus:ring-2 focus:ring-ring bg-background text-foreground placeholder:text-muted-foreground"
                         placeholder="Ask me anything..."
                     />
                     <button
                         type="submit"
-                        className="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition font-semibold disabled:opacity-50"
+                        className="px-4 py-2 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition font-semibold disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-ring"
                         disabled={!prompt.trim()}
                     >
                         Send
@@ -192,10 +192,10 @@ function Message({ message }: { message: UIMessage }) {
     return (
         <div className={`flex ${isUser ? "justify-end" : "justify-start"}`}>
             <div
-                className={`rounded-lg px-4 py-2 max-w-lg whitespace-pre-wrap shadow-sm ${
+                className={`rounded-lg px-4 py-2 max-w-lg whitespace-pre-wrap shadow-sm border ${
                     isUser
-                        ? "bg-blue-100 text-blue-900"
-                        : "bg-gray-200 text-gray-800"
+                        ? "bg-primary text-primary-foreground border-primary/20"
+                        : "bg-muted text-muted-foreground border-border"
                 }`}
             >
                 {message.text || "..."}
