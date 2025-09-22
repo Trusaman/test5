@@ -8,11 +8,21 @@
  * @module
  */
 
+import type * as agent_config from "../agent/config.js";
+import type * as agent_simple from "../agent/simple.js";
+import type * as ai from "../ai.js";
 import type * as auth from "../auth.js";
+import type * as chat_basic from "../chat/basic.js";
+import type * as debugging_rawRequestResponseHandler from "../debugging/rawRequestResponseHandler.js";
 import type * as healthCheck from "../healthCheck.js";
 import type * as http from "../http.js";
 import type * as privateData from "../privateData.js";
+import type * as tables from "../tables.js";
+import type * as threads from "../threads.js";
 import type * as todos from "../todos.js";
+import type * as usage_tracking_tables from "../usage_tracking/tables.js";
+import type * as usage_tracking_usageHandler from "../usage_tracking/usageHandler.js";
+import type * as utils from "../utils.js";
 
 import type {
   ApiFromModules,
@@ -29,11 +39,21 @@ import type {
  * ```
  */
 declare const fullApi: ApiFromModules<{
+  "agent/config": typeof agent_config;
+  "agent/simple": typeof agent_simple;
+  ai: typeof ai;
   auth: typeof auth;
+  "chat/basic": typeof chat_basic;
+  "debugging/rawRequestResponseHandler": typeof debugging_rawRequestResponseHandler;
   healthCheck: typeof healthCheck;
   http: typeof http;
   privateData: typeof privateData;
+  tables: typeof tables;
+  threads: typeof threads;
   todos: typeof todos;
+  "usage_tracking/tables": typeof usage_tracking_tables;
+  "usage_tracking/usageHandler": typeof usage_tracking_usageHandler;
+  utils: typeof utils;
 }>;
 declare const fullApiWithMounts: typeof fullApi;
 

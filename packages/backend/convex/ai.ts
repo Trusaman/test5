@@ -7,9 +7,8 @@ import { v } from "convex/values";
 
 const agent = new Agent(components.agent, {
     name: "My Agent",
-    languageModel: openai.chat("gpt-4o-mini"),
+    languageModel: openai.chat("gpt-5-mini"),
     instructions: "You are a weather forecaster.",
-    tools: { getWeather, getGeocoding },
     maxSteps: 3,
 });
 
