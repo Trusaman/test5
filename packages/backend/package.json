@@ -2,7 +2,7 @@
     "name": "@test5/backend",
     "version": "1.0.0",
     "scripts": {
-        "dev": "convex dev --typecheck=disable",
+        "dev": "convex dev",
         "dev:setup": "convex dev --configure --until-success"
     },
     "author": "",
